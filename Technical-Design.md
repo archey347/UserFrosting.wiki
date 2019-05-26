@@ -20,7 +20,10 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 ### Secondary Authenticator
 
 ## Parent code
-This outlines what will interact with the different types of authenticators
+This outlines what will interact with the different types of authenticators.
+
+For each type of authenticator, there will be an authenticationHandler, which will take the credentials from UF, and set up the authenticators (from the configuration), and then pass the data to them.
+
 ### Primary
 
 
