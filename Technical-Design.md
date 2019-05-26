@@ -10,6 +10,8 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 + `guest()` - determine if the user is a guest (unauthenticated)
 + `login()` - process account login request
 + `logout()` - log a user out
++ `identifyByEmail` - whether an identity can be proved by email
++ `identifyByUsername` - whether an identity can be proved by a username
 
 ### External Authenticator
 
@@ -20,6 +22,8 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 ## Parent code
 This outlines what will interact with the different types of authenticators
 ### Primary
+
+
 ### External
 ### Secondary
 
