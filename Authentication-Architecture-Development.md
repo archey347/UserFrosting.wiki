@@ -1,13 +1,19 @@
 ## Aims
 
-+ Allow for different username/password identity providers such as:
+### Primary Authentication
+Allow for different username/password identity providers such as:
   + Database
   + LDAP
   + RADIUS
-+ Allow for authentication from external identity providers
+
+### External Authentication
+Allow for authentication from external identity providers
   + OAuth
   + SAML 
-+ Allow for 2 factor authentication from a variety of methods
+
+### Two factor authentication
+
+Allow for 2 factor authentication from a variety of methods
   + Backup Codes
   + Time Based Code Generator
   + Text/SMS message with a code
