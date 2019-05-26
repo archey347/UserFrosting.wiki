@@ -1,5 +1,3 @@
-# Technical Design
-
 Items marked with a * won't be developed in the first version.
 
 ## Interfaces
