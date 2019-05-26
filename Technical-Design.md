@@ -17,9 +17,18 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 
 ### Secondary Authenticator
 
+## Parent code
+This outlines what will interact with the different types of authenticators
+### Primary
+### External
+### Secondary
+
+
 ## Remember Me handling
 
 The remember me checkbox on the login page will be handled the same as it is directly linked with a UF account. However, it might be useful to have the ability to disable the feature for particular authenticators.
+
+At the moment it is handled in the Authenticator
 
 ## Database Tables
 
