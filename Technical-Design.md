@@ -17,6 +17,10 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 
 ### Secondary Authenticator
 
+## Remember Me handling
+
+The remember me checkbox on the login page will be handled the same as it is directly linked with a UF account. However, it might be useful to have the ability to disable the feature for particular authenticators.
+
 ## Database Tables
 
 ### remembered_devices *
