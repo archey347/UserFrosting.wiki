@@ -6,17 +6,12 @@ Items marked with a * won't be developed in the first version.
 
 Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGuard.php https://github.com/userfrosting/UserFrosting/blob/master/app/sprinkles/account/src/Authenticate/Authenticator.php
 
-### Authenticator
-
-`check()` - determine if the current user is authenticated
-
-
-### Primary Authenticator (extends Authenticator)
-
-`attempt($userIdentifier, $password)` - Attempt to authenticate a user
-`guest()` - determine if the user is a guest (unauthenticated)
-`login()` - process account login request
-`logout()` - log a user out
+### Primary Authenticator
++ `check()` - determine if the current user is authenticated
++ `attempt($userIdentifier, $password)` - Attempt to authenticate a user
++ `guest()` - determine if the user is a guest (unauthenticated)
++ `login()` - process account login request
++ `logout()` - log a user out
 
 ### External Authenticator
 
