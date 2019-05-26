@@ -1,5 +1,10 @@
 Items marked with a * won't be developed in the first version.
 
+## Logging in Steps
+
+
+
+
 ## Interfaces
 
 Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGuard.php https://github.com/userfrosting/UserFrosting/blob/master/app/sprinkles/account/src/Authenticate/Authenticator.php
