@@ -1,9 +1,9 @@
 Items marked with a * won't be developed in the first version.
 
 ## Logging in Steps
+The one on the left is for when using the primary authenticators, and the one on the right is for when using the secondary authenticators.
 
-
-
+![logo](https://raw.githubusercontent.com/archey347/userfrosting-stuff/master/Primary.png)
 
 ## Interfaces
 
