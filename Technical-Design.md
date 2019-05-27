@@ -36,6 +36,7 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 #### Config Options
 `authenticator_specific` - any specific authenticator options e.g. RADIUS server details
 `allow_new_users` - allow users that don't have a main UF account to login.
+`new_user_profile` - default set of options that users from this authentication method should be setup with (e.g. roles)
 
 #### Default to come with UF
 
@@ -50,6 +51,7 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 `authenticator_specific` - any specific authenticator options e.g. RADIUS server details
 `allow_new_users` - allow users that don't already have an account. Will create a new one if one doesn't exist
 `allow_association` - allow for a traditional account to be associated with an external account
+`new_user_profile` - default set of options that users from this authentication method should be setup with (e.g. roles)
 
 #### Default to come with UF
 
