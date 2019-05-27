@@ -10,19 +10,18 @@ The one on the left is for when using the primary authenticators, and the one on
 Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGuard.php https://github.com/userfrosting/UserFrosting/blob/master/app/sprinkles/account/src/Authenticate/Authenticator.php
 
 ### Primary Authenticator
-+ `check()` - determine if the current user is authenticated
-+ `attempt($userIdentifier, $password)` - Attempt to authenticate a user
-+ `guest()` - determine if the user is a guest (unauthenticated)
-+ `login()` - process account login request
-+ `logout()` - log a user out
-+ `identifyByEmail` - whether an identity can be proved by email
-+ `identifyByUsername` - whether an identity can be proved by a username
++ `function attempt($userIdentifier, $password)` - Attempt to authenticate a user
++ `function logout()` - log a user out
++ `$identifyByEmail` - whether an identity can be proved by email via this method
++ `$identifyByUsername` - whether an identity can be proved by a username via this method
 
 #### Default to come with UF
 
 + Database username/password combo
 
 ### External Authenticator
+
++ `function verify($data)` - verify data recieved from the client with the external site
 
 #### Default to come with UF
 
