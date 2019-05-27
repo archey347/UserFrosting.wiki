@@ -10,10 +10,18 @@ The one on the left is for when using the primary authenticators, and the one on
 Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGuard.php https://github.com/userfrosting/UserFrosting/blob/master/app/sprinkles/account/src/Authenticate/Authenticator.php
 
 ### Primary Authenticator
+#### Methods and Properties
 + `function attempt($userIdentifier, $password)` - Attempt to authenticate a user
 + `function logout()` - log a user out
 + `$identifyByEmail` - whether an identity can be proved by email via this method
 + `$identifyByUsername` - whether an identity can be proved by a username via this method
+
+#### Config Options
+`authenticator_specific` - any specific authenticator options e.g. RADIUS server details
+`create_user_if_not_exist` - create a new user if they don't already exist, if not throw a Invalid Credentials Exception
+
+
+
 
 #### Default to come with UF
 
@@ -22,7 +30,12 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 ### External Authenticator
 + `function redirect()` - redirect the user to the external site for authentication
 + `function verify($data)` - verify data recieved from the client with the external site
-+ _Some method of generating a "login with ..." button on the login page_
++ _Some method of generating a "login with ..." button on the login page_ - Possibly through a twig function
+
+#### Config Options
+`authenticator_specific` - any specific authenticator options e.g. RADIUS server details
+`create_user_if_not_exist` - create a new user if they don't already exist, if not throw a Invalid Credentials Exception
+
 
 #### Default to come with UF
 
