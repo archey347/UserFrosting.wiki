@@ -105,3 +105,5 @@ The slug of each authentication method used will be defined in the configuration
 |:----------:|:---------:|:-----------:|
 | auth_slug  | string    | The slug of the authentication method used  |
 | external_id | string | A unique id for the user on the external site |
+| options | string | JSON object of any user-specific options required |
+| default | boolean | Is it the default authenticator (for Secondary Only) |
