@@ -9,6 +9,7 @@ The one on the left is for when using the primary authenticators, and the one on
 ### AuthenticatedUser
 #### Properties
 `auth_slug` - the method the authentication was completed by
+
 `external_id` - a unique id of the user for that particular authentication method
 
 ### AbstractAuthenticationHandler
