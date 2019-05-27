@@ -20,8 +20,9 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 + Database username/password combo
 
 ### External Authenticator
-
++ `function redirect()` - redirect the user to the external site for authentication
 + `function verify($data)` - verify data recieved from the client with the external site
++ _Some method of generating a "login with ..." button on the login page_
 
 #### Default to come with UF
 
