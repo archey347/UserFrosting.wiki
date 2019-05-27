@@ -24,7 +24,7 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 
 ### Primary Authenticator
 #### Methods and Properties
-+ `function attempt($userIdentifier, $password)` - Attempt to authenticate a user
++ `function attempt($userIdentifier, $password)` - Attempt to authenticate a user (returns an AuthenticatedUser Object)
 + `function logout()` - log a user out
 + `$identifyByEmail` - whether an identity can be proved by email via this method
 + `$identifyByUsername` - whether an identity can be proved by a username via this method
@@ -39,7 +39,7 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 
 ### External Authenticator
 + `function redirect()` - redirect the user to the external site for authentication
-+ `function verify($data)` - verify data recieved from the client with the external site
++ `function verify($data)` - verify data recieved from the client with the external site (returns an authenticatedUser object)
 + _Some method of generating a "login with ..." button on the login page_ - Possibly through a twig function
 
 #### Config Options
