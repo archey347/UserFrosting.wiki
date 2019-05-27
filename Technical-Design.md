@@ -89,6 +89,8 @@ Stores the remembered devices for two factor authentication
 
 Stores all of the configuration settings for each authentication method for each user.
 
+The slug of each authentication method used will be defined in the configuration, so a bakery tool might be required to rename all of the entries in this table if the slug for an authentication method is changed.
+
 | Field Name | Data Type | Description |
 |:----------:|:---------:|:-----------:|
 | auth_slug  | string    | The slug of the authentication method used  |
