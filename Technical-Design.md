@@ -14,9 +14,19 @@ The one on the left is for when using the primary authenticators, and the one on
 
 ### AbstractAuthenticationHandler
 
+`function login(AuthenticatedUser $user)` - logs a user in
+
 ### PrimaryAuthenticationHandler (extends AbstractAuthenticationHandler)
 
+`handle($userIdentity, $userPassword, $rememberMe = false)` - handle a login form (will be called from controller)
+
 ### ExternalAuthenticationHandler (extends AbstractAuthenticationHandler)
+
+`handle($dataFromClient)` - handle the callback from an external authentication source (will be called from controller)
+
+## Controllers
++ `AccountController` - allows CRUD for normal UF users, and also handling the login form.
++ `ExternalAuthController` - Handles redirects to and callbacks from external sources.
 
 ## Interfaces
 
