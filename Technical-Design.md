@@ -6,15 +6,9 @@ The one on the left is for when using the primary authenticators, and the one on
 ![logo](https://raw.githubusercontent.com/archey347/userfrosting-stuff/master/Untitled%20Diagram.png)
 
 ## Classes
-### AuthenticatedUser
-#### Properties
-`auth_slug` - the method the authentication was completed by
-
-`external_id` - a unique id of the user for that particular authentication method
-
 ### AbstractAuthenticationHandler
 
-`function login(AuthenticatedUser $user)` - logs a user in
+`function login($auth_slug, $external_id)` - logs a user in
 
 ### PrimaryAuthenticationHandler (extends AbstractAuthenticationHandler)
 
@@ -41,7 +35,7 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 
 #### Config Options
 `authenticator_specific` - any specific authenticator options e.g. RADIUS server details
-`allow_new_users` - allow users that don't have a main UF acccount to login.
+`allow_new_users` - allow users that don't have a main UF account to login.
 
 #### Default to come with UF
 
@@ -54,14 +48,19 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 
 #### Config Options
 `authenticator_specific` - any specific authenticator options e.g. RADIUS server details
-`create_user_if_not_exist` - create a new user if they don't already exist, if not throw a Invalid Credentials Exception
-
+`allow_new_users` - allow users that don't already have an account. Will create a new one if one doesn't exist
+`allow_association` - allow for a traditional account to be associated with an external account
 
 #### Default to come with UF
 
 + Basic Hybridauth authenticator
 
 ### Secondary Authenticator
++ `$allowMultiple` - Whether to allow multiple instances of this authenticator on one account
+
+
+
+#### Config Options
 
 ## Parent code
 This outlines what will interact with the different types of authenticators.
