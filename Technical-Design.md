@@ -22,10 +22,10 @@ The one on the left is for when using the primary authenticators, and the one on
 
 ### ExternalAuthenticationHandler (extends AbstractAuthenticationHandler)
 
-`handle($dataFromClient)` - handle the callback from an external authentication source (will be called from controller)
+`handle($dataFromClient, $auth_slug)` - handle the callback from an external authentication source (will be called from controller)
 
 ## Controllers
-+ `AccountController` - allows CRUD for normal UF users, and also handling the login form.
++ `AccountController` - handles CRUD for normal UF users, and also handling the login form (**should login form be moved to a different controller?**).
 + `ExternalAuthController` - Handles redirects to and callbacks from external sources.
 
 ## Interfaces
@@ -99,11 +99,12 @@ Stores the remembered devices for two factor authentication
 
 Stores all of the configuration settings for each authentication method for each user.
 
-The slug of each authentication method used will be defined in the configuration, so a bakery tool might be required to rename all of the entries in this table if the slug for an authentication method is changed.
+The slug of each authentication method used will be defined in the configuration, so a bakery tool might be required to rename all of the entries in this table if the slug for an authentication method is changed. 
 
 | Field Name | Data Type | Description |
 |:----------:|:---------:|:-----------:|
 | auth_slug  | string    | The slug of the authentication method used  |
 | external_id | string | A unique id for the user on the external site |
+| account_id | integer | The account id this auth method is associated with |
 | options | string | JSON object of any user-specific options required |
 | default | boolean | Is it the default authenticator (for Secondary Only) |
