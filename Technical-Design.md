@@ -5,6 +5,18 @@ The one on the left is for when using the primary authenticators, and the one on
 
 ![logo](https://raw.githubusercontent.com/archey347/userfrosting-stuff/master/Untitled%20Diagram.png)
 
+## Classes
+### AuthenticatedUser
+#### Properties
+`auth_slug` - the method the authentication was completed by
+`external_id` - a unique id of the user for that particular authentication method
+
+### AbstractAuthenticationHandler
+
+### PrimaryAuthenticationHandler (extends AbstractAuthenticationHandler)
+
+### ExternalAuthenticationHandler (extends AbstractAuthenticationHandler)
+
 ## Interfaces
 
 Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGuard.php https://github.com/userfrosting/UserFrosting/blob/master/app/sprinkles/account/src/Authenticate/Authenticator.php
@@ -18,10 +30,7 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 
 #### Config Options
 `authenticator_specific` - any specific authenticator options e.g. RADIUS server details
-`create_user_if_not_exist` - create a new user if they don't already exist, if not throw a Invalid Credentials Exception
-
-
-
+`allow_new_users` - allow users that don't have a main UF acccount to login.
 
 #### Default to come with UF
 
@@ -81,3 +90,5 @@ Stores all of the configuration settings for each authentication method for each
 
 | Field Name | Data Type | Description |
 |:----------:|:---------:|:-----------:|
+| auth_slug  | string    | The slug of the authentication method used  |
+| external_id | string | A unique id for the user on the external site |
