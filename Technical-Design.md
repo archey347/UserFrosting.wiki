@@ -18,9 +18,15 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 + `identifyByEmail` - whether an identity can be proved by email
 + `identifyByUsername` - whether an identity can be proved by a username
 
+#### Default to come with UF
+
++ Database username/password combo
+
 ### External Authenticator
 
+#### Default to come with UF
 
++ Basic Hybridauth authenticator
 
 ### Secondary Authenticator
 
