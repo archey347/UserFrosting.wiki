@@ -5,15 +5,19 @@ Items marked with a * won't be developed in the first version.
 This is UF's original authenticator class, but with a few added extras. By re-using old code, it should help to maintain backward compatibility
 
 `attemptPrimary($userIdentity, $userPassword, $rememberMe = false)` - handle a login form (will be called from account controller)
+
 `attemptExternal($dataFromClient, $auth_slug)` - handle the callback from an external authentication source (will be called from  external account controller)
 
+`login($user, $rememberMe = NULL)` - assume a user's identity
+
+`$authenticated` - this will store whether the user has been authenticated **completely** (Including any 2FA)
 
 
 
 ## Controllers
 + `AccountController` - handles CRUD for normal UF users, and also handling the login form (**should login form be moved to a different controller?**).
 + `ExternalAccountController` - Handles redirects to and callbacks from external sources.
-
++ `SecondaryAuthController` - Handles any 2 factor authentication routes/pages
 ## Interfaces
 
 Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGuard.php https://github.com/userfrosting/UserFrosting/blob/master/app/sprinkles/account/src/Authenticate/Authenticator.php
