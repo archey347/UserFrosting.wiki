@@ -1,26 +1,18 @@
 Items marked with a * won't be developed in the first version.
 
-## Logging in Steps
-The one on the left is for when using the primary authenticators, and the one on the right is for when using the secondary authenticators.
-
-![logo](https://raw.githubusercontent.com/archey347/userfrosting-stuff/master/Untitled%20Diagram.png)
-
 ## Classes
-### AbstractAuthenticationHandler
+### Authenticator
+This is UF's original authenticator class, but with a few added extras. By re-using old code, it should help to maintain backward compatibility
 
-`function login($auth_slug, $external_id)` - logs a user in
+`attemptPrimary($userIdentity, $userPassword, $rememberMe = false)` - handle a login form (will be called from account controller)
+`attemptExternal($dataFromClient, $auth_slug)` - handle the callback from an external authentication source (will be called from  external account controller)
 
-### PrimaryAuthenticationHandler (extends AbstractAuthenticationHandler)
 
-`handle($userIdentity, $userPassword, $rememberMe = false)` - handle a login form (will be called from controller)
 
-### ExternalAuthenticationHandler (extends AbstractAuthenticationHandler)
-
-`handle($dataFromClient, $auth_slug)` - handle the callback from an external authentication source (will be called from controller)
 
 ## Controllers
 + `AccountController` - handles CRUD for normal UF users, and also handling the login form (**should login form be moved to a different controller?**).
-+ `ExternalAuthController` - Handles redirects to and callbacks from external sources.
++ `ExternalAccountController` - Handles redirects to and callbacks from external sources.
 
 ## Interfaces
 
@@ -38,10 +30,6 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 `allow_new_users` - allow users that don't have a main UF account to login.
 `new_user_profile` - default set of options that users from this authentication method should be setup with (e.g. roles)
 
-#### Default to come with UF
-
-+ Database username/password combo
-
 ### External Authenticator
 + `function redirect()` - redirect the user to the external site for authentication
 + `function verify($data)` - verify data recieved from the client with the external site (returns an authenticatedUser object)
@@ -53,28 +41,10 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 `allow_association` - allow for a traditional account to be associated with an external account
 `new_user_profile` - default set of options that users from this authentication method should be setup with (e.g. roles)
 
-#### Default to come with UF
-
-+ Basic Hybridauth authenticator
-
 ### Secondary Authenticator
 + `$allowMultiple` - Whether to allow multiple instances of this authenticator on one account
 
-
-
 #### Config Options
-
-## Parent code
-This outlines what will interact with the different types of authenticators.
-
-For each type of authenticator, there will be an authenticationHandler, which will take the credentials from UF, and set up the authenticators (from the configuration), and then pass the data to them.
-
-### Primary
-
-
-### External
-### Secondary
-
 
 ## Remember Me handling
 
