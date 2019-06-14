@@ -4,9 +4,11 @@ Items marked with a * won't be developed in the first version.
 ### Authenticator
 This is UF's original authenticator class, but with a few added extras. By re-using old code, it should help to maintain backward compatibility
 
-`attemptPrimary($userIdentity, $userPassword, $rememberMe = false)` - handle a login form (will be called from account controller)
+#### `attemptPrimary($userIdentity, $userPassword, $rememberMe = false)`
+Handle a login form (will be called from account controller). If the user does not exist as a standard 
 
-`attemptExternal($dataFromClient, $auth_slug)` - handle the callback from an external authentication source (will be called from  external account controller)
+#### `attemptExternal($dataFromClient, $auth_slug)`
+Handle the callback from an external authentication source (will be called from  external account controller)
 
 `login($user, $rememberMe = NULL)` - assume a user's identity
 
