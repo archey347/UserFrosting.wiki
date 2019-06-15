@@ -1,5 +1,7 @@
 Items marked with a * won't be developed in the first version.
 
+IdP - Identity Provider
+
 ## Classes
 ### Authenticator
 This is UF's original authenticator class, but with a few added extras. By re-using old code, it should help to maintain backward compatibility
@@ -7,62 +9,91 @@ This is UF's original authenticator class, but with a few added extras. By re-us
 #### `attemptPrimary($userIdentity, $userPassword, $rememberMe = false)`
 Handle a login form (will be called from account controller). If the user does not exist as a standard 
 
+It will throw an error an create an alert message if it fails, or will return a user if successful.
+
+If there is an error, an exception will be thrown, and on success a user will be returned.
+
 #### `attemptExternal($dataFromClient, $auth_slug)`
 Handle the callback from an external authentication source (will be called from  external account controller)
 
-`login($user, $rememberMe = NULL)` - assume a user's identity
+#### `login($user, $rememberMe = NULL)`
+Attempt to assume a user's identity. If 2 Factor authentication is enabled, then the user's identity can only be partially assumed.
 
-`$authenticated` - this will store whether the user has been authenticated **completely** (Including any 2FA)
+## 2FA session handling
 
+### Session variables
+* `current_user_id` - the user id of a part of fully authenticated user
+* `fully_authenticated` - has the user been **fully** authenticated  
 
+### Authorization checks
+
+A change will have to be made to the authorizer's `checkAccess` function to make sure the user is fully authenticated
+
+It might be worth not returning the user when the currentUser service is called, as most permission checks are done via this method. If not, then it would be worth noting this in the upgrade guide as it could lead to a major security vunerability.
 
 ## Controllers
-+ `AccountController` - handles CRUD for normal UF users, and also handling the login form (**should login form be moved to a different controller?**).
++ `AccountController` - handles CRUD for normal UF users.
++ `AuthenticationController` - handles the login page, and login submit. This will also include the forgot your password/resend account verification email.
+  + `/account/sign-in` - sign in page
+  + `/account/login` - handle login page
+  + `/account/forgot-password` - forgot password page (POST - handle form)
+  + `/account/resend-verification` - resend verification email
 + `ExternalAccountController` - Handles redirects to and callbacks from external sources.
+  + `/external_auth/{auth_slug}/redirect` - redirect a user to the external source
+  + `/external_auth/{auth_slug}/callback` - the callback url from the external authentication site
 + `SecondaryAuthController` - Handles any 2 factor authentication routes/pages
+  + `/checkpoint/` - select a 2FA method
+  + `/checkpoint/{auth_slug}` - form for specific 2FA method
+  + `/api/checkpoint/{auth_slug}/authenticate` - process a form request for 2FA
+
+## Services
+
+### `redirect.onLogin`
+This service will have to be changed so that it checks if 2FA is required, and redirects to the 2FA page as nescessary. The handling of the redirect paramater on the login page would also have to be moved server side, as it needs to be remembered to redirect the user if the 2FA is sucessful.
+
+This redirect service will also be used by the external and 2FA.
+
 ## Interfaces
 
 Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGuard.php https://github.com/userfrosting/UserFrosting/blob/master/app/sprinkles/account/src/Authenticate/Authenticator.php
 
-### Primary Authenticator
+### Primary IdP
 #### Methods and Properties
 + `function attempt($userIdentifier, $password)` - Attempt to authenticate a user (returns an AuthenticatedUser Object)
 + `function logout()` - log a user out
++ `function getUser()` - get user info from 
 + `$identifyByEmail` - whether an identity can be proved by email via this method
 + `$identifyByUsername` - whether an identity can be proved by a username via this method
 
-#### Config Options
-`authenticator_specific` - any specific authenticator options e.g. RADIUS server details
-`allow_new_users` - allow users that don't have a main UF account to login.
-`new_user_profile` - default set of options that users from this authentication method should be setup with (e.g. roles)
+At the moment, the form validation is currently processed in the controller. As each authentication method may have different validation requirements, this will have to be taken care of inside each authenticator.
 
-### External Authenticator
+#### Config Options
++ `idp_specific` - any specific authenticator options e.g. RADIUS server details
++ `allow_new_users` - allow users that don't have a main UF account to login.
++ `new_user_profile` - default set of options that users from this authentication method should be setup with (e.g. roles)
+
+### External IdP
 + `function redirect()` - redirect the user to the external site for authentication
 + `function verify($data)` - verify data recieved from the client with the external site (returns an authenticatedUser object)
 + _Some method of generating a "login with ..." button on the login page_ - Possibly through a twig function
 
 #### Config Options
-`authenticator_specific` - any specific authenticator options e.g. RADIUS server details
-`allow_new_users` - allow users that don't already have an account. Will create a new one if one doesn't exist
-`allow_association` - allow for a traditional account to be associated with an external account
-`new_user_profile` - default set of options that users from this authentication method should be setup with (e.g. roles)
++ `idp_specific` - any specific identity provider options e.g. OAuth App ID & Key
++ `allow_new_users` - allow users that don't already have an account. Will create a new one if one doesn't exist
++ `allow_association` - allow for a traditional account to be associated with an external account
++ `new_user_profile` - default set of options that users from this authentication method should be setup with (e.g. roles)
 
-### Secondary Authenticator
-+ `$allowMultiple` - Whether to allow multiple instances of this authenticator on one account
+### Secondary IdP
++ `$allowMultiple` - Whether to allow multiple instances of this IdP on one account
++ `function attempt($user, $formData)` - attempt a 2FA authentication request
 
 #### Config Options
-
-## Remember Me handling
-
-The remember me checkbox on the login page will be handled the same as it is directly linked with a UF account. However, it might be useful to have the ability to disable the feature for particular authenticators.
-
-At the moment it is handled in the Authenticator
 
 ## Database Tables
 
 ### remembered_devices *
 
-Stores the remembered devices for two factor authentication
+Stores the remembered devices for two factor authentication - will need to be linked somewhow to the current remember me function
 
 | Field Name | Data Type | Description |
 |:----------:|:---------:|:-----------:|
@@ -72,16 +103,20 @@ Stores the remembered devices for two factor authentication
 | last_login | timestamp | the last time this device was used to access this account |
 
 
-### account_authentication_methods
+### account_identity_providers
 
-Stores all of the configuration settings for each authentication method for each user.
+Stores all of the configuration settings for each identity provider for each user.
 
-The slug of each authentication method used will be defined in the configuration, so a bakery tool might be required to rename all of the entries in this table if the slug for an authentication method is changed. 
+The slug of each identity provider will be defined in the configuration, so a bakery tool might be required to rename all of the entries in this table if the slug for an authentication method is changed.
 
 | Field Name | Data Type | Description |
 |:----------:|:---------:|:-----------:|
-| auth_slug  | string    | The slug of the authentication method used  |
+| idp_slug  | string    | The slug of the authentication method used  |
 | external_id | string | A unique id for the user on the external site |
 | account_id | integer | The account id this auth method is associated with |
 | options | string | JSON object of any user-specific options required |
 | default | boolean | Is it the default authenticator (for Secondary Only) |
+
+Technically, the password field that is currently in the users table should be moved to the options page, but this may cause backwards compatability issues.
+
+# Questions
