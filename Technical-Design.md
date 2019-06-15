@@ -7,29 +7,33 @@ IdP - Identity Provider
 This is UF's original authenticator class, but with a few added extras. By re-using old code, it should help to maintain backward compatibility
 
 #### `attemptPrimary($userIdentity, $userPassword, $rememberMe = false)`
++ `$userIdentity` - username/email from the login form
++ `$userPassword` - password from the login form
++ `$rememberMe` - whether the user has enabled remember me.
+
 Handle a login form (will be called from account controller). If the user does not exist as a standard 
 
 It will throw an error an create an alert message if it fails, or will return a user if successful.
 
 If there is an error, an exception will be thrown, and on success a user will be returned.
 
-#### `attemptExternal($dataFromClient, $auth_slug)`
+#### `attemptExternal($dataFromExternal, $idp_slug)`
++ `$dataFromExternal` - data from the external site which can be used to verify the identity
++ `$idp_slug` - the external identity provider to use
 Handle the callback from an external authentication source (will be called from  external account controller)
 
-#### `login($user, $rememberMe = NULL)`
-Attempt to assume a user's identity. If 2 Factor authentication is enabled, then the user's identity can only be partially assumed.
+#### `attemptSecondary($dataFromClient, $idp_slug)`
++ `$dataFromExternal` - data from the 2FA site
++ `$idp_slug` - the external identity provider to use
 
-## 2FA session handling
+Handle a 2FA form request. It must fail if the first level of authentication hasn't been tested. (Although there should be an authGuard on the 2FA routes anyway)
 
-### Session variables
-* `current_user_id` - the user id of a part of fully authenticated user
-* `fully_authenticated` - has the user been **fully** authenticated  
+#### `login($user, $full = false, $rememberMe = NULL)`
++ `$user` - the user to assume identity for
++ `$full` - whether a user can be fully authenticated if the user has 2FA enabled
++ `$rememberMe` - has the user enabled rememberMe
 
-### Authorization checks
-
-A change will have to be made to the authorizer's `checkAccess` function to make sure the user is fully authenticated
-
-It might be worth not returning the user when the currentUser service is called, as most permission checks are done via this method. If not, then it would be worth noting this in the upgrade guide as it could lead to a major security vunerability.
+Attempt to assume a user's identity. If 2 Factor authentication is enabled, then the user's identity can only be partially assumed (unless fully is true).
 
 ## Controllers
 + `AccountController` - handles CRUD for normal UF users.
@@ -45,13 +49,6 @@ It might be worth not returning the user when the currentUser service is called,
   + `/checkpoint/` - select a 2FA method
   + `/checkpoint/{auth_slug}` - form for specific 2FA method
   + `/api/checkpoint/{auth_slug}/authenticate` - process a form request for 2FA
-
-## Services
-
-### `redirect.onLogin`
-This service will have to be changed so that it checks if 2FA is required, and redirects to the 2FA page as nescessary. The handling of the redirect paramater on the login page would also have to be moved server side, as it needs to be remembered to redirect the user if the 2FA is sucessful.
-
-This redirect service will also be used by the external and 2FA.
 
 ## Interfaces
 
@@ -88,6 +85,24 @@ At the moment, the form validation is currently processed in the controller. As 
 + `function attempt($user, $formData)` - attempt a 2FA authentication request
 
 #### Config Options
+
+## Session variables
+* `current_user_id` - the user id of a part of fully authenticated user
+* `fully_authenticated` - has the user been **fully** authenticated  
+
+## 2FA session handling
+### Authorization checks
+
+A change will have to be made to the authorizer's `checkAccess` function to make sure the user is fully authenticated
+
+It might be worth not returning the user when the currentUser service is called, as most permission checks are done via this method. If not, then it would be worth noting this in the upgrade guide as it could lead to a major security vunerability.
+
+## Services
+
+### `redirect.onLogin`
+This service will have to be changed so that it checks if 2FA is required, and redirects to the 2FA page as nescessary. The handling of the redirect paramater on the login page would also have to be moved server side, as it needs to be remembered to redirect the user if the 2FA is sucessful.
+
+This redirect service will also be used by the external and 2FA.
 
 ## Database Tables
 
