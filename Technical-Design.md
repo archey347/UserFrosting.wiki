@@ -11,7 +11,9 @@ This is UF's original authenticator class, but with a few added extras. By re-us
 + `$userPassword` - password from the login form
 + `$rememberMe` - whether the user has enabled remember me.
 
-Handle a login form (will be called from account controller). If the user does not exist as a standard 
+Handle a login form (will be called from account controller). If the user does not exist as a standard.
+
+It will try each primary identity provider which has been configured. If authentication is successful, the identity provider will return a user object.
 
 It will throw an error an create an alert message if it fails, or will return a user if successful.
 
@@ -27,6 +29,10 @@ Handle the callback from an external authentication source (will be called from 
 + `$idp_slug` - the external identity provider to use
 
 Handle a 2FA form request. It must fail if the first level of authentication hasn't been tested. (Although there should be an authGuard on the 2FA routes anyway)
+
+#### findUser($user, $createIfNotExists)
+
+Find a user based on information given by a primary or external identity provider. If a user doesn't exist, then a new one will get created, if allowed by the `$createIfNotExists` parameter.
 
 #### `login($user, $full = false, $rememberMe = NULL)`
 + `$user` - the user to assume identity for
@@ -56,7 +62,7 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 
 ### Primary IdP
 #### Methods and Properties
-+ `function attempt($userIdentifier, $password)` - Attempt to authenticate a user (returns an AuthenticatedUser Object)
++ `function attempt($userIdentifier, $password)` - Attempt to authenticate a user (returns an User Object)
 + `function logout()` - log a user out
 + `function getUser()` - get user info from 
 + `$identifyByEmail` - whether an identity can be proved by email via this method
