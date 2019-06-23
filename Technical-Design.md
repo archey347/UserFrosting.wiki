@@ -30,16 +30,25 @@ Handle the callback from an external authentication source (will be called from 
 
 Handle a 2FA form request. It must fail if the first level of authentication hasn't been tested. (Although there should be an authGuard on the 2FA routes anyway)
 
-#### findUser($user, $createIfNotExists)
+#### `findUser($user, $createIfNotExists)`
 
 Find a user based on information given by a primary or external identity provider. If a user doesn't exist, then a new one will get created, if allowed by the `$createIfNotExists` parameter.
 
-#### `login($user, $full = false, $rememberMe = NULL)`
+#### `login($user, $rememberMe = NULL)`
 + `$user` - the user to assume identity for
-+ `$full` - whether a user can be fully authenticated if the user has 2FA enabled
 + `$rememberMe` - has the user enabled rememberMe
 
 Attempt to assume a user's identity. If 2 Factor authentication is enabled, then the user's identity can only be partially assumed (unless fully is true).
+
+#### `hasExpired()`
+
+
+
+#### `loginSecondary()`
+
+Login a user after 2 factor authentication - this will fully assume a user's identity
+
+
 
 ## Controllers
 + `AccountController` - handles CRUD for normal UF users.
@@ -60,7 +69,7 @@ Attempt to assume a user's identity. If 2 Factor authentication is enabled, then
 
 Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGuard.php https://github.com/userfrosting/UserFrosting/blob/master/app/sprinkles/account/src/Authenticate/Authenticator.php
 
-### Primary IdP
+### Primary IdP Interface
 #### Methods and Properties
 + `function attempt($userIdentifier, $password)` - Attempt to authenticate a user (returns an User Object)
 + `function logout()` - log a user out
@@ -75,7 +84,7 @@ At the moment, the form validation is currently processed in the controller. As 
 + `allow_new_users` - allow users that don't have a main UF account to login.
 + `new_user_profile` - default set of options that users from this authentication method should be setup with (e.g. roles)
 
-### External IdP
+### External IdP Interface
 + `function redirect()` - redirect the user to the external site for authentication
 + `function verify($data)` - verify data recieved from the client with the external site (returns an authenticatedUser object)
 + _Some method of generating a "login with ..." button on the login page_ - Possibly through a twig function
@@ -86,9 +95,10 @@ At the moment, the form validation is currently processed in the controller. As 
 + `allow_association` - allow for a traditional account to be associated with an external account
 + `new_user_profile` - default set of options that users from this authentication method should be setup with (e.g. roles)
 
-### Secondary IdP
+### Secondary IdP Interface
 + `$allowMultiple` - Whether to allow multiple instances of this IdP on one account
 + `function attempt($user, $formData)` - attempt a 2FA authentication request
++ `pageForm($request, $response)` - Load secondary authentication page
 
 #### Config Options
 
@@ -108,7 +118,13 @@ It might be worth not returning the user when the currentUser service is called,
 ### `redirect.onLogin`
 This service will have to be changed so that it checks if 2FA is required, and redirects to the 2FA page as nescessary. The handling of the redirect paramater on the login page would also have to be moved server side, as it needs to be remembered to redirect the user if the 2FA is sucessful.
 
-This redirect service will also be used by the external and 2FA.
+This redirect service will also be used when any external or 2FA is completed.
+
+## Slim Middleware
+
+### `authGuard`
+
+This will allow for routes to be protected against users who are not logged in. If they are not logged in, then they will be redirected to the login page. If only have been partly authenticated (i.e. they also need to secoondary authentication) then they will be redirected to the secondary authenticated page.
 
 ## Database Tables
 
@@ -139,5 +155,3 @@ The slug of each identity provider will be defined in the configuration, so a ba
 | default | boolean | Is it the default authenticator (for Secondary Only) |
 
 Technically, the password field that is currently in the users table should be moved to the options page, but this may cause backwards compatability issues.
-
-# Questions
