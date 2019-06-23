@@ -109,9 +109,30 @@ At the moment, the form validation is currently processed in the controller. As 
 ## 2FA session handling
 ### Authorization checks
 
-A change will have to be made to the authorizer's `checkAccess` function to make sure the user is fully authenticated
+#### Option 1
 
-It might be worth not returning the user when the currentUser service is called, as most permission checks are done via this method. If not, then it would be worth noting this in the upgrade guide as it could lead to a major security vunerability.
+A change will have to be made to the authorizer's `checkAccess` function to make sure the user is fully authenticated.
+
+A function will be added to the user object which checks whether the user is fully authenticated. That way, the authorizer can easily check whether the user is fully authenticated.
+
+The current intention is to return a user when the `currentUser` service is called even if the user is only partially authenticated.
+
+However, this may lead to a security vunerability in some circumstances, such as below.
+
+#### Example
+```php
+// Check the user is logged in
+$user = $this->ci->currentUser;
+
+if(!$user) {
+    // Throw error if not logged in
+    throw new ForbiddenException();
+}
+
+// Continue on with task....
+```
+
+This would mean that the process would not be stopped even if the user is only partially authenticated.
 
 ## Services
 
