@@ -151,6 +151,8 @@ This will allow for routes to be protected against users who are not logged in. 
 
 This will protect pages against users who are not fully authenticated. This will be used with any 2FA pages which the user may interact with before completing the 2FA process.
 
+This will also prevent users who are fully authenticated for accessing these pages.
+
 ## Database Tables
 
 ### remembered_devices *
