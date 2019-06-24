@@ -74,6 +74,7 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 + `function attempt($userIdentifier, $password)` - Attempt to authenticate a user (returns an User Object)
 + `function logout()` - log a user out
 + `function getUser()` - get user info from 
++ `function getApi()` - get an API object for the external authenticator to interact with the external API directly (will return null if none available)
 + `$identifyByEmail` - whether an identity can be proved by email via this method
 + `$identifyByUsername` - whether an identity can be proved by a username via this method
 
@@ -88,6 +89,7 @@ At the moment, the form validation is currently processed in the controller. As 
 + `function redirect()` - redirect the user to the external site for authentication
 + `function verify($data)` - verify data recieved from the client with the external site (returns an authenticatedUser object)
 + _Some method of generating a "login with ..." button on the login page_ - Possibly through a twig function
++ `function getApi()` - get an API object for the external authenticator to interact with the external API directly (will return null if none available)
 
 #### Config Options
 + `idp_specific` - any specific identity provider options e.g. OAuth App ID & Key
@@ -98,7 +100,8 @@ At the moment, the form validation is currently processed in the controller. As 
 ### Secondary IdP Interface
 + `$allowMultiple` - Whether to allow multiple instances of this IdP on one account
 + `function attempt($user, $formData)` - attempt a 2FA authentication request
-+ `pageForm($request, $response)` - Load secondary authentication page
++ `function pageForm($request, $response)` - Load secondary authentication page
++ `function getApi()` - get an API object for the external authenticator to interact with the external API directly (will return null if none available)
 
 #### Config Options
 
