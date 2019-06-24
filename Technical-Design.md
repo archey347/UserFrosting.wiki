@@ -109,8 +109,6 @@ At the moment, the form validation is currently processed in the controller. As 
 ## 2FA session handling
 ### Authorization checks
 
-#### Option 1
-
 A change will have to be made to the authorizer's `checkAccess` function to make sure the user is fully authenticated.
 
 A function will be added to the user object which checks whether the user is fully authenticated. That way, the authorizer can easily check whether the user is fully authenticated.
@@ -132,7 +130,9 @@ if(!$user) {
 // Continue on with task....
 ```
 
-This would mean that the process would not be stopped even if the user is only partially authenticated.
+This would mean that the process would not be stopped even if the user is only partially authenticated. Unfortunutly there's no way to cast an object as boolean in PHP.
+
+The best way to get around this is to have a secondary service called `partialUser` which returns a user only if they are partially authenticated, and have `currentUser` PHP only return a user when they are fully authenticated.
 
 ## Services
 
