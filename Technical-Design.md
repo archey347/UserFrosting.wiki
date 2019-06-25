@@ -58,12 +58,12 @@ Login a user after 2 factor authentication - this will fully assume a user's ide
   + `/account/forgot-password` - forgot password page (POST - handle form)
   + `/account/resend-verification` - resend verification email
 + `ExternalAccountController` - Handles redirects to and callbacks from external sources.
-  + `/external_auth/{auth_slug}/redirect` - redirect a user to the external source
-  + `/external_auth/{auth_slug}/callback` - the callback url from the external authentication site
+  + `/account/authentication/external/{auth_slug}/redirect` - redirect a user to the external source
+  + `/account/authentication/external/{auth_slug}/callback` - the callback url from the external authentication site
 + `SecondaryAuthController` - Handles any 2 factor authentication routes/pages
-  + `/checkpoint/` - select a 2FA method
-  + `/checkpoint/{auth_slug}` - form for specific 2FA method
-  + `/api/checkpoint/{auth_slug}/authenticate` - process a form request for 2FA
+  + `/account/authentication/secondary` - select a 2FA method
+  + `/account/authentication/secondary/{auth_slug}` - form for specific 2FA method
+  + `/account/authentication/secondary/{auth_slug}/authenticate` - process a form request for 2FA
 
 ## Interfaces
 
@@ -112,31 +112,19 @@ At the moment, the form validation is currently processed in the controller. As 
 ## 2FA session handling
 ### Authorization checks
 
-A change will have to be made to the authorizer's `checkAccess` function to make sure the user is fully authenticated.
+To prevent authorizer checks from passing when the user is only partially logged in, the `currentUser` service must only return a user when they are fully authenticated.
 
-A function will be added to the user object which checks whether the user is fully authenticated. That way, the authorizer can easily check whether the user is fully authenticated.
+However, the secondary controllers and IdPs require some method of knowing what user is trying to log in. There will be a new `partialUser` service which returns a user only if they are partially authenticated, and have `currentUser` PHP only return a user when they are fully authenticated.
 
-If we were to program it so that it will return a user when the `currentUser` service is called even if the user is only partially authenticated, it may lead to a security vunerability in some circumstances, such as below.
+You could argue that this shouldn't matter as the `authGuard` middleware should protect against people who are not fully logged in, but a programmer may forget to add the middleware to the route, so it would be useful to have this secondary "catch".
 
-#### Example
-```php
-// Check the user is logged in
-$user = $this->ci->currentUser;
+## Setting Up 2FA (from the User's Perspective)
 
-if(!$user) {
-    // Throw error if not logged in
-    throw new ForbiddenException();
-}
+Each secondary authentication method will be responsible for providing a page (or pages) to setup the secondary authentication method. This will be done through special controllers and routes specific for each method.
 
-// Continue on with task....
-```
+The only standarised part is that there must be a single route which the user can be redirected to in order to start the setup process.
 
-This would mean that the process would not be stopped even if the user is only partially authenticated. Unfortunutly there's no way to cast an object as boolean in PHP.
-
-The best way to get around this is to have a secondary service called `partialUser` which returns a user only if they are partially authenticated, and have `currentUser` PHP only return a user when they are fully authenticated.
-
-## Services
-
+All setup routes should be done under the `/account/authentication/secondary/` route. For example, for one time passwords, the route a user would go to to setup 2FA for this method would be `/account/authentication/secondary/otp/setup`
 ### `redirect.onLogin`
 This service will have to be changed so that it checks if 2FA is required, and redirects to the 2FA page as nescessary. The handling of the redirect paramater on the login page would also have to be moved server side, as it needs to be remembered to redirect the user if the 2FA is sucessful.
 
