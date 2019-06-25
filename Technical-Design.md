@@ -52,18 +52,18 @@ Login a user after 2 factor authentication - this will fully assume a user's ide
 
 ## Controllers
 + `AccountController` - handles CRUD for normal UF users.
-+ `AuthenticationController` - handles the login page, and login submit. This will also include the forgot your password/resend account verification email.
-  + `/account/sign-in` - sign in page
-  + `/account/login` - handle login page
-  + `/account/forgot-password` - forgot password page (POST - handle form)
++ `AuthenticationController` - handles the login page, and login submit. This will also include the forgot your password/resend account verification email. If this gets implemented in UF v4, there will be redirects to support the legacy routes.
+  + `/account/auth/primary` - sign in page
+  + `/account/auth/primary/login` - handle login page
+  + `/account/auth/primary/forgot-password` - forgot password page (POST - handle form)
   + `/account/resend-verification` - resend verification email
 + `ExternalAccountController` - Handles redirects to and callbacks from external sources.
-  + `/account/authentication/external/{auth_slug}/redirect` - redirect a user to the external source
-  + `/account/authentication/external/{auth_slug}/callback` - the callback url from the external authentication site
+  + `/account/auth/external/{auth_slug}/redirect` - redirect a user to the external source
+  + `/account/auth/external/{auth_slug}/callback` - the callback url from the external authentication site
 + `SecondaryAuthController` - Handles any 2 factor authentication routes/pages
-  + `/account/authentication/secondary` - select a 2FA method
-  + `/account/authentication/secondary/{auth_slug}` - form for specific 2FA method
-  + `/account/authentication/secondary/{auth_slug}/authenticate` - process a form request for 2FA
+  + `/account/auth/secondary` - select a 2FA method
+  + `/account/auth/secondary/{auth_slug}` - form for specific 2FA method
+  + `/account/auth/secondary/{auth_slug}/authenticate` - process a form request for 2FA
 
 ## Interfaces
 
