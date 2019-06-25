@@ -88,7 +88,7 @@ At the moment, the form validation is currently processed in the controller. As 
 ### External IdP Interface
 + `function redirect()` - redirect the user to the external site for authentication
 + `function verify($data)` - verify data recieved from the client with the external site (returns an authenticatedUser object)
-+ _Some method of generating a "login with ..." button on the login page_ - Possibly through a twig function
++ `getLoginBtnTemplatePath()` - path to a template which can be included for the login button. The template path will be included with the `use` command in twig to allow for additional code/js/css dependancies to be added by extending blocks. 
 + `function getApi()` - get an API object for the external authenticator to interact with the external API directly (will return null if none available)
 
 #### Config Options
@@ -116,9 +116,7 @@ A change will have to be made to the authorizer's `checkAccess` function to make
 
 A function will be added to the user object which checks whether the user is fully authenticated. That way, the authorizer can easily check whether the user is fully authenticated.
 
-The current intention is to return a user when the `currentUser` service is called even if the user is only partially authenticated.
-
-However, this may lead to a security vunerability in some circumstances, such as below.
+If we were to program it so that it will return a user when the `currentUser` service is called even if the user is only partially authenticated, it may lead to a security vunerability in some circumstances, such as below.
 
 #### Example
 ```php
