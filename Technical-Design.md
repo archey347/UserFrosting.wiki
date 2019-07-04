@@ -22,7 +22,7 @@ If there is an error, an exception will be thrown, and on success a user will be
 #### `attemptExternal($dataFromExternal, $idp_slug)`
 + `$dataFromExternal` - data from the external site which can be used to verify the identity
 + `$idp_slug` - the external identity provider to use
-Handle the callback from an external authentication source (will be called from  external account controller)
+Handle the callback from an external authentication source (will be called from the external account controller)
 
 #### `attemptSecondary($dataFromClient, $idp_slug)`
 + `$dataFromExternal` - data from the 2FA site
@@ -48,11 +48,9 @@ Attempt to assume a user's identity. If 2 Factor authentication is enabled, then
 
 Login a user after 2 factor authentication - this will fully assume a user's identity
 
-
-
 ## Controllers
 + `AccountController` - handles CRUD for normal UF users.
-+ `AuthenticationController` - handles the login page, and login submit. This will also include the forgot your password/resend account verification email. If this gets implemented in UF v4, there will be redirects to support the legacy routes.
++ `AuthenticationController` - handles the login page, and login submit. This will also include the forgot your password/resend account verification email. If this gets implemented in UF v4, there will be redirects to support the legacy routes. (Also makes it easier for development because I can run both the old and new system side by side for testing)
   + `/account/auth/primary` - sign in page
   + `/account/auth/primary/login` - handle login page
   + `/account/auth/primary/forgot-password` - forgot password page (POST - handle form)
@@ -114,17 +112,33 @@ At the moment, the form validation is currently processed in the controller. As 
 
 To prevent authorizer checks from passing when the user is only partially logged in, the `currentUser` service must only return a user when they are fully authenticated.
 
-However, the secondary controllers and IdPs require some method of knowing what user is trying to log in. There will be a new `partialUser` service which returns a user only if they are partially authenticated, and have `currentUser` PHP only return a user when they are fully authenticated.
+However, the secondary controllers and IdPs require some method of knowing what user is trying to log in. There will be a new `partialUser` service which returns a user only if they are partially authenticated, and have `currentUser` PHP only return a user when they are fully authenticated. That way, if the `checkAccess` function is used, it will fail if the user is not fully logged in.
 
 You could argue that this shouldn't matter as the `authGuard` middleware should protect against people who are not fully logged in, but a programmer may forget to add the middleware to the route, so it would be useful to have this secondary "catch".
 
 ## Setting Up 2FA (from the User's Perspective)
 
-Each secondary authentication method will be responsible for providing a page (or pages) to setup the secondary authentication method. This will be done through special controllers and routes specific for each method.
+Each secondary authentication method will be responsible for providing a page (or pages) to setup the secondary authentication method. This will be done through special controllers and routes specific for each authentication method.
 
-The only standarised part is that there must be a single route which the user can be redirected to in order to start the setup process.
+The only standarised part is that there must be a single route which the user can be redirected to in order to start the setup process. For example, for one time passwords, the route a user would go to to setup 2FA for this method would be `/account/authentication/secondary/otp/setup`. Then any other required setup pages would be inside this directory.
 
-All setup routes should be done under the `/account/authentication/secondary/` route. For example, for one time passwords, the route a user would go to to setup 2FA for this method would be `/account/authentication/secondary/otp/setup`
+When 2FA is completed, the controller should all the `redirect.onLogin` service to redirect the user to the appropriate place.
+
+## Identity Providers
+
+Each identity provider will be defined as a class, implementing either a primary, secondary or external identity provider interface. 
+
+There will then be an identity provider service which allows for an identity provider to be get() by slug, as defined in the configuration.
+## Services
+
+### `identityProviders`
+
+It will get any idp from a slug.
+
+* `getPrimary($slug)`
+* `getExternal($slug)`
+* `getSecondary($slug)`
+
 ### `redirect.onLogin`
 This service will have to be changed so that it checks if 2FA is required, and redirects to the 2FA page as nescessary. The handling of the redirect paramater on the login page would also have to be moved server side, as it needs to be remembered to redirect the user if the 2FA is sucessful.
 
@@ -141,6 +155,69 @@ This will allow for routes to be protected against users who are not logged in. 
 This will protect pages against users who are not fully authenticated. This will be used with any 2FA pages which the user may interact with before completing the 2FA process.
 
 This will also prevent users who are fully authenticated for accessing these pages.
+
+## Configuration
+
+```JSON
+{
+    "identity_providers" : {
+            "plugin_type" : {
+                "__comment" : "The item defined first will have the highest priority",
+                "slug_name" : {
+                    "class_name" : "UserFrosting\\Sprinkle\\ExampleSprinkle\\IdentityProvider\\PluginType\\AuthenticatorClassName",
+                    "options" : {
+                        "option1" : "Additional Settings Go Here"
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+#### Example
+
+```JSON
+{
+    "identity_providers" : {
+            "primary" : {
+                "database" : {
+                    "class_name" : "DatabaseAuthenticator"
+                },
+                "ldap" : {
+                    "class_name": "UserFrosting\\Sprinkle\\ExampleSprinkle\\Authenticator\\Primary\\LDAPAuthenticator",
+                    "options" : {
+                        "account_suffix" : "@example.com",
+                        "domain_controllers" : [
+                            "dc1.example.com",
+                            "dc2.example.com"
+                        ],
+                        "admin_username" : "",
+                        "admin_password" : ""
+                    }
+                }
+            },
+            "external" : {
+                "github" : {
+                    "class_name" : "UserFrosting\\Sprinkle\\ExampleSprinkle\\Authenticator\\External\\GithubAuthenticator",
+                    "options" : {
+                        "app_id" : "A App ID",
+                        "app_secret" : "Some secret....."
+                    }
+                }
+            },
+            "secondary" : {
+                "google_time_code" : {
+                    "class_name" : "UserFrosting\\Sprinkle\\ExampleSprinkle\\Authenticator\\Secondary\\GoogleTimeCodeAuthenticator",
+                    "options" : {
+                        "salt" : "AKHD3425..."
+                    }
+                }
+            }
+        }
+    }
+}
+```
 
 ## Database Tables
 
@@ -165,6 +242,7 @@ The slug of each identity provider will be defined in the configuration, so a ba
 | Field Name | Data Type | Description |
 |:----------:|:---------:|:-----------:|
 | idp_slug  | string    | The slug of the authentication method used  |
+| idp_type  | string | the type of the idp as the slug will only be unique for each type |
 | external_id | string | A unique id for the user on the external site |
 | account_id | integer | The account id this auth method is associated with |
 | options | string | JSON object of any user-specific options required |
