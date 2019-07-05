@@ -144,6 +144,43 @@ This service will have to be changed so that it checks if 2FA is required, and r
 
 This redirect service will also be used when any external or 2FA is completed.
 
+We will have to determine why the redirect was setup the way it was initially, and if moving this server side has additional benefits. However there is already some level of capability to handle this server side. 
+
+Here is a sample from HIBP integration I have been working on. 
+
+***EXAMPLE
+
+`ServicesProvider.php`
+```
+        /*
+         * Returns a callback that handles setting the `UF-Redirect` header to the password-reset-required page.
+         *
+         * @return callable
+         */
+        $container['redirect.passwordReset'] = function ($c) {
+            /*
+             * Returns a callback that handles setting the `UF-Redirect` header to the password-reset-required page.
+             * @param  \Psr\Http\Message\ServerRequestInterface $request
+             * @param  \Psr\Http\Message\ResponseInterface      $response
+             * @param  array                                    $args
+             * @return \Psr\Http\Message\ResponseInterface
+             */
+            return function (Request $request, Response $response, array $args) use ($c) {
+                return $response->withHeader('UF-Redirect', $c->router->pathFor('password-reset-required'));
+            };
+        };
+```
+And then in the controller: 
+
+```
+        if ($passwordSecurity->checkPasswordResetRequired($currentUser)) {
+// ...
+            $redirect = $this->ci->get('redirect.passwordReset');
+
+            return $redirect($request, $response, $args);
+        }
+```
+
 ## Slim Middleware
 
 ### `authGuard`
