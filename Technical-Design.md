@@ -50,7 +50,7 @@ Login a user after 2 factor authentication - this will fully assume a user's ide
 
 ## Controllers
 + `AccountController` - handles CRUD for normal UF users.
-+ `AuthenticationController` - handles the login page, and login submit. This will also include the forgot your password/resend account verification email. If this gets implemented in UF v4, there will be redirects to support the legacy routes. (Also makes it easier for development because I can run both the old and new system side by side for testing)
++ `AuthenticationController` - handles the login page, and login submit. This will also include the forgot your password/resend account verification email. If this gets implemented in UF v4, there will be redirects to support the legacy routes. (Also by using routes for the new system I can still use the old auth system side by side for testing)
   + `/account/auth/primary` - sign in page
   + `/account/auth/primary/login` - handle login page
   + `/account/auth/primary/forgot-password` - forgot password page (POST - handle form)
