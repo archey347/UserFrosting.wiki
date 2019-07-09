@@ -146,7 +146,7 @@ This redirect service will also be used when any external or 2FA is completed.
 
 We will have to determine why the redirect was setup the way it was initially, and if moving this server side has additional benefits. However there is already some level of capability to handle this server side. 
 
-Proably replace above with these two
+Probably replace above with these two
 ### `redirect.loginSecondary`
 ### `redirect.onLoginComplete`
 
