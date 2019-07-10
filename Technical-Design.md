@@ -6,7 +6,14 @@ IdP - Identity Provider
 ![flowchart](https://raw.githubusercontent.com/archey347/userfrosting-stuff/master/UFAuth2.png)
 
 ## Classes
-### Authenticator
+### `rawUser`
+
+#### Properties
+* `id` -  a unique id of the user that is specific to the idp which it came from
+* `idp_type` - the type of idp this user came from
+* `idp_slug` - the slug of the idp this user came from
+
+### `Authenticator`
 This is UF's original authenticator class, but with a few added extras. By re-using old code, it should help to maintain backward compatibility
 
 #### `attemptPrimary($userIdentity, $userPassword, $rememberMe = false)`
@@ -16,7 +23,7 @@ This is UF's original authenticator class, but with a few added extras. By re-us
 
 Handle a login form (will be called from account controller). If the user does not exist as a standard.
 
-It will try each primary identity provider which has been configured. If authentication is successful, the identity provider will return a user object.
+It will try each primary identity provider which has been configured. If authentication is successful, the identity provider will return a `rawUser` object.
 
 It will throw an error an create an alert message if it fails, or will return a user if successful.
 
@@ -26,6 +33,8 @@ If there is an error, an exception will be thrown, and on success a user will be
 + `$dataFromExternal` - data from the external site which can be used to verify the identity
 + `$idp_slug` - the external identity provider to use
 Handle the callback from an external authentication source (will be called from the external account controller)
+
+If authentication is successful, the identity provider will return a `rawUser` object.
 
 #### `attemptSecondary($dataFromClient, $idp_slug)`
 + `$dataFromExternal` - data from the 2FA site
@@ -43,17 +52,13 @@ Find a user based on information given by a primary or external identity provide
 
 Attempt to assume a user's identity. If 2 Factor authentication is enabled, then the user's identity can only be partially assumed (unless fully is true).
 
-#### `hasExpired()`
-
-
-
 #### `loginSecondary()`
 
 Login a user after 2 factor authentication - this will fully assume a user's identity
 
 ## Controllers
 + `AccountController` - handles CRUD for normal UF users.
-+ `AuthenticationController` - handles the login page, and login submit. This will also include the forgot your password/resend account verification email. If this gets implemented in UF v4, there will be redirects to support the legacy routes. (Also by using routes for the new system I can still use the old auth system side by side for testing)
++ `AuthenticationController` - handles the login page, and login submit. This will also include the forgot your password/resend account verification email. If this gets implemented in UF v4, there will be redirects to support the legacy routes. (Also by using routes for the new system I can still use the old auth system side by side for a while for testing)
   + `/account/auth/primary` - sign in page
   + `/account/auth/primary/login` - handle login page
   + `/account/auth/primary/forgot-password` - forgot password page (POST - handle form)
@@ -76,6 +81,7 @@ Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGu
 + `function logout()` - log a user out
 + `function getUser()` - get user info from 
 + `function getApi()` - get an API object for the external authenticator to interact with the external API directly (will return null if none available)
++ `function createUser($rawUser)` - create a user in the database for a given `rawUser` object - this allows for the programmer to add custom code. For example, they may want to assign a particular role if a condition is met. Returns the new user.
 + `$identifyByEmail` - whether an identity can be proved by email via this method
 + `$identifyByUsername` - whether an identity can be proved by a username via this method
 
@@ -84,19 +90,18 @@ At the moment, the form validation is currently processed in the controller. As 
 #### Config Options
 + `idp_specific` - any specific authenticator options e.g. RADIUS server details
 + `allow_new_users` - allow users that don't have a main UF account to login.
-+ `new_user_profile` - default set of options that users from this authentication method should be setup with (e.g. roles)
 
 ### External IdP Interface
 + `function redirect()` - redirect the user to the external site for authentication
 + `function verify($data)` - verify data recieved from the client with the external site (returns an authenticatedUser object)
 + `getLoginBtnTemplatePath()` - path to a template which can be included for the login button. The template path will be included with the `use` command in twig to allow for additional code/js/css dependancies to be added by extending blocks. 
 + `function getApi()` - get an API object for the external authenticator to interact with the external API directly (will return null if none available)
++ `function createUser($rawUser)` - create a user in the database for a given `rawUser` object - this allows for the programmer to add custom code. For example, they may want to assign a particular role if a condition is met. Returns the new user.
 
 #### Config Options
 + `idp_specific` - any specific identity provider options e.g. OAuth App ID & Key
 + `allow_new_users` - allow users that don't already have an account. Will create a new one if one doesn't exist
 + `allow_association` - allow for a traditional account to be associated with an external account
-+ `new_user_profile` - default set of options that users from this authentication method should be setup with (e.g. roles)
 
 ### Secondary IdP Interface
 + `$allowMultiple` - Whether to allow multiple instances of this IdP on one account
@@ -151,12 +156,19 @@ We will have to determine why the redirect was setup the way it was initially, a
 
 Probably replace above with these two
 ### `redirect.loginSecondary`
+
+redirect the user to their default 
+
+### `redirect.secondaryAuthSetup`
+
+Redirect the user to setup 2FA
+
 ### `redirect.onLoginComplete`
 
 Here is a sample from HIBP integration I have been working on. 
 
 
-***EXAMPLE
+***EXAMPLE***
 
 `ServicesProvider.php`
 ```
@@ -231,6 +243,8 @@ This will also prevent users who are fully authenticated for accessing these pag
                 },
                 "ldap" : {
                     "class_name": "UserFrosting\\Sprinkle\\ExampleSprinkle\\Authenticator\\Primary\\LDAPAuthenticator",
+                    "allow_new_users": true,
+                    "allow_association": true,
                     "options" : {
                         "account_suffix" : "@example.com",
                         "domain_controllers" : [
@@ -260,7 +274,13 @@ This will also prevent users who are fully authenticated for accessing these pag
                 }
             }
         }
+    },
+    "secondary_authentication" : {
+        "setup_on_login": true // Whether to show the 2FA setup form on login
+        "force": true // Whether a user must have 2FA to login
     }
+
+    
 }
 ```
 
@@ -268,7 +288,7 @@ This will also prevent users who are fully authenticated for accessing these pag
 
 ### remembered_devices *
 
-Stores the remembered devices for two factor authentication - will need to be linked somewhow to the current remember me function
+Stores the remembered devices for two factor authentication - will need to be linked somewhow to the current remember me function. This is something that will get implemented in the second version.
 
 | Field Name | Data Type | Description |
 |:----------:|:---------:|:-----------:|
@@ -286,11 +306,12 @@ The slug of each identity provider will be defined in the configuration, so a ba
 
 | Field Name | Data Type | Description |
 |:----------:|:---------:|:-----------:|
+| id         | integer   | A primary key |
 | idp_slug  | string    | The slug of the authentication method used  |
-| idp_type  | string | the type of the idp as the slug will only be unique for each type |
+| idp_type  | string | the type of the idp (e.g. primary/external) as the slug will only be unique for each type of idp |
 | external_id | string | A unique id for the user on the external site |
 | account_id | integer | The account id this auth method is associated with |
 | options | string | JSON object of any user-specific options required |
 | default | boolean | Is it the default authenticator (for Secondary Only) |
 
-Technically, the password field that is currently in the users table should be moved to the options page, but this may cause backwards compatability issues.
+Technically, the password field that is currently in the users table should be moved to the options page, but this may cause backwards compatability issues, and all of the password management stuff would have to change. Probably worth only moving this for UF v5.
