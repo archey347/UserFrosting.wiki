@@ -114,8 +114,10 @@ At the moment, the form validation is currently processed in the controller. As 
 #### Config Options
 
 ## Session variables
-* `current_user_id` - the user id of a part of fully authenticated user
-* `fully_authenticated` - has the user been **fully** authenticated  
+* `account.current_user_id` - the user id of a part of fully authenticated user
+* `account.fully_authenticated` - has the user been **fully** authenticated 
+
+The session keys will be configurable in the config like before
 
 ## 2FA session handling
 ### Authorization checks
