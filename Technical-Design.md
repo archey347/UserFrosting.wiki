@@ -3,6 +3,8 @@ Items marked with a * won't be developed in the first version.
 IdP - Identity Provider
 ## Flowchart
 
+Ignore the 2FA bit for external authentication in the flowchart.
+
 ![flowchart](https://raw.githubusercontent.com/archey347/userfrosting-stuff/master/UFAuth2.png)
 
 ## Classes
@@ -153,23 +155,17 @@ It will get any idp from a slug.
 * `getExternal($slug)`
 * `getSecondary($slug)`
 
-### `redirect.onLogin`
-This service will have to be changed so that it checks if 2FA is required, and redirects to the 2FA page as nescessary. The handling of the redirect paramater on the login page would also have to be moved server side, as it needs to be remembered to redirect the user if the 2FA is sucessful.
-
-This redirect service will also be used when any external or 2FA is completed.
-
-We will have to determine why the redirect was setup the way it was initially, and if moving this server side has additional benefits. However there is already some level of capability to handle this server side. 
-
-Probably replace above with these two
 ### `redirect.loginSecondary`
 
-Redirect the user to their default secondary authentication method 
+Redirect the user to their default secondary authentication method (/ most used?)
 
 ### `redirect.secondaryAuthSetup`
 
-Redirect the user to setup secondary authentication
+Redirect the user to setup secondary authentication 
 
 ### `redirect.onLoginComplete`
+
+Redirect the user to either the dashboard or to the redirect originally given by the `redirect` GET parameter. (This would have to store this in the session)
 
 Here is a sample from HIBP integration I have been working on. 
 
@@ -290,8 +286,10 @@ This will also prevent users who are fully authenticated for accessing these pag
         }
     },
     "secondary_authentication" : {
-        "setup_on_login": true // Whether to show the 2FA setup form on login
-        "force": true // Whether a user must have 2FA to login
+        "setup_on_login": true,
+        "__coment": "Whether to show the 2FA setup form on login"
+        "force": true,
+        "__comment": "Whether a user must have 2FA to login (will do the same as the above option, but will not have a skip button"
     }
 
     
