@@ -8,6 +8,8 @@ IdP - Identity Provider
 ## Classes
 ### `rawUser`
 
+This will get returned by any external/primary idp if authentication is successful.
+
 #### Properties
 * `id` -  a unique id of the user that is specific to the idp which it came from
 * `idp_type` - the type of idp this user came from
