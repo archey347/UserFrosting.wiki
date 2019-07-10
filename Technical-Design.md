@@ -70,6 +70,7 @@ Login a user after 2 factor authentication - this will fully assume a user's ide
   + `/account/auth/external/{auth_slug}/callback` - the callback url from the external authentication site
 + `SecondaryAuthController` - Handles any 2 factor authentication routes/pages
   + `/account/auth/secondary` - select a 2FA method
+  + `/account/auth/secondary/setup` - page where they can select a 2FA method to setup
   + `/account/auth/secondary/{auth_slug}` - form for specific 2FA method
   + `/account/auth/secondary/{auth_slug}/authenticate` - process a form request for 2FA
 
@@ -110,6 +111,7 @@ At the moment, the form validation is currently processed in the controller. As 
 + `function attempt($user, $formData)` - attempt a 2FA authentication request
 + `function pageForm($request, $response)` - Load secondary authentication page
 + `function getApi()` - get an API object for the external authenticator to interact with the external API directly (will return null if none available)
++ `getSetupUrl()` - the url to start setting up this particular idp for a user
 
 #### Config Options
 
@@ -161,11 +163,11 @@ We will have to determine why the redirect was setup the way it was initially, a
 Probably replace above with these two
 ### `redirect.loginSecondary`
 
-redirect the user to their default 
+Redirect the user to their default secondary authentication method 
 
 ### `redirect.secondaryAuthSetup`
 
-Redirect the user to setup 2FA
+Redirect the user to setup secondary authentication
 
 ### `redirect.onLoginComplete`
 
@@ -226,6 +228,8 @@ This will also prevent users who are fully authenticated for accessing these pag
                 "__comment" : "The item defined first will have the highest priority",
                 "slug_name" : {
                     "class_name" : "UserFrosting\\Sprinkle\\ExampleSprinkle\\IdentityProvider\\PluginType\\AuthenticatorClassName",
+                    "pretty_name": "Human readable name here"
+                    "description" "Description to put under the pretty name"
                     "options" : {
                         "option1" : "Additional Settings Go Here"
                     }
@@ -247,6 +251,8 @@ This will also prevent users who are fully authenticated for accessing these pag
                 },
                 "ldap" : {
                     "class_name": "UserFrosting\\Sprinkle\\ExampleSprinkle\\Authenticator\\Primary\\LDAPAuthenticator",
+                    "pretty_name": "GenericCorp Domain Login",
+                    "description": "Login using a Generic Corperation Domain account",
                     "allow_new_users": true,
                     "allow_association": true,
                     "options" : {
@@ -263,6 +269,8 @@ This will also prevent users who are fully authenticated for accessing these pag
             "external" : {
                 "github" : {
                     "class_name" : "UserFrosting\\Sprinkle\\ExampleSprinkle\\Authenticator\\External\\GithubAuthenticator",
+                    "pretty_name": "GitHub",
+                    "description": "Login using GitHub",
                     "options" : {
                         "app_id" : "A App ID",
                         "app_secret" : "Some secret....."
@@ -272,6 +280,8 @@ This will also prevent users who are fully authenticated for accessing these pag
             "secondary" : {
                 "google_time_code" : {
                     "class_name" : "UserFrosting\\Sprinkle\\ExampleSprinkle\\Authenticator\\Secondary\\GoogleTimeCodeAuthenticator",
+                    "pretty_name": "Google Authenticator",
+                    "description": "Time based code",
                     "options" : {
                         "salt" : "AKHD3425..."
                     }
