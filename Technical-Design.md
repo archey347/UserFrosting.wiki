@@ -77,7 +77,7 @@ Login a user after 2 factor authentication - this will fully assume a user's ide
 
 ## Interfaces
 
-Ref: https://github.com/laravel/framework/blob/5.3/src/Illuminate/Auth/SessionGuard.php https://github.com/userfrosting/UserFrosting/blob/master/app/sprinkles/account/src/Authenticate/Authenticator.php
+Ref: https://github.com/laravel/framework/blob/5.8/src/Illuminate/Auth/SessionGuard.php https://github.com/userfrosting/UserFrosting/blob/master/app/sprinkles/account/src/Authenticate/Authenticator.php
 
 ### Primary IdP Interface
 #### Methods and Properties
