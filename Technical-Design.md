@@ -2,9 +2,6 @@ Items marked with a * won't be developed in the first version.
 
 IdP - Identity Provider
 ## Flowchart
-
-Ignore the 2FA bit for external authentication in the flowchart.
-
 ![flowchart](https://raw.githubusercontent.com/archey347/userfrosting-stuff/master/UFAuth2.png)
 
 ## Classes
