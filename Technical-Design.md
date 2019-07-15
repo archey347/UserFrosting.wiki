@@ -291,6 +291,8 @@ This will also prevent users who are fully authenticated for accessing these pag
         }
     },
     "secondary_authentication" : {
+        "enabled": true,
+        "__comment": "Enables/disables 2FA... would be worth creating some slim middleware to block all 2FA routes when disabled"
         "setup_on_login": true,
         "__coment": "Whether to show the 2FA setup form on login"
         "force": true,
