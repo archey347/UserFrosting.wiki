@@ -70,7 +70,7 @@ Login a user after 2 factor authentication - this will fully assume a user's ide
   + `/account/auth/primary/login` - handle login page
   + `/account/auth/primary/forgot-password` - forgot password page (POST - handle form)
   + `/account/resend-verification` - resend verification email
-+ `ExternalAccountController` - Handles redirects to and callbacks from external sources.
++ `ExternalAuthController` - Handles redirects to and callbacks from external sources.
   + `/account/auth/external/{auth_slug}/redirect` - redirect a user to the external source
   + `/account/auth/external/{auth_slug}/callback` - the callback url from the external authentication site
 + `SecondaryAuthController` - Handles any 2 factor authentication routes/pages
