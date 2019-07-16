@@ -335,3 +335,9 @@ with |
 | default | boolean | Is it the default authenticator (for Secondary Only) |
 
 Technically, the password field that is currently in the users table should be moved to the options page, but this may cause backwards compatability issues, and all of the password management stuff would have to change. Probably worth only moving this for UF v5.
+
+# Sprinkles
+
+The account sprinkle will contain a primary IdP that handles UF logins from the database like it is now.
+
+A new UF standard sprinkle called "authentication" will be created, which will contain some additional external and secondary IdPs.
