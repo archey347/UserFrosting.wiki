@@ -230,8 +230,8 @@ This will also prevent users who are fully authenticated for accessing these pag
                 "__comment" : "The item defined first will have the highest priority",
                 "slug_name" : {
                     "class_name" : "UserFrosting\\Sprinkle\\ExampleSprinkle\\IdentityProvider\\PluginType\\AuthenticatorClassName",
-                    "pretty_name": "Human readable name here"
-                    "description" "Description to put under the pretty name"
+                    "pretty_name": "Human readable name here",
+                    "description" "Description to put under the pretty name",
                     "options" : {
                         "option1" : "Additional Settings Go Here"
                     }
