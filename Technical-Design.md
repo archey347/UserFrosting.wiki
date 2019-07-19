@@ -134,7 +134,9 @@ To prevent authorizer checks from passing when the user is only partially logged
 
 However, the secondary controllers and IdPs require some method of knowing what user is trying to log in. There will be a new `partialUser` service which returns a user only if they are partially authenticated, and have `currentUser` PHP only return a user when they are fully authenticated. That way, if the `checkAccess` function is used, it will fail if the user is not fully logged in.
 
-You could argue that this shouldn't matter as the `authGuard` middleware should protect against people who are not fully logged in, but a programmer may forget to add the middleware to the route, so it would be useful to have this secondary "catch".
+You could argue that this shouldn't matter as the `authGuard` middleware should protect against people who are not fully logged in, but a programmer may forget to add the middleware to the route, so it would be useful to have this secondary catch.
+
+When 2FA is completed, the controller should all the `redirect.onLogin` service to redirect the user to the appropriate place.
 
 ## Setting Up 2FA (from the User's Perspective)
 
@@ -142,7 +144,7 @@ Each secondary authentication method will be responsible for providing a page (o
 
 The only standarised part is that there must be a single route which the user can be redirected to in order to start the setup process. For example, for one time passwords, the route a user would go to to setup 2FA for this method would be `/account/authentication/secondary/otp/setup`. Then any other required setup pages would be inside this directory.
 
-When 2FA is completed, the controller should all the `redirect.onLogin` service to redirect the user to the appropriate place.
+
 
 ## Identity Providers
 
