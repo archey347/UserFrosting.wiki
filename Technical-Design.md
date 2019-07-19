@@ -231,7 +231,7 @@ This will also prevent users who are fully authenticated for accessing these pag
                 "slug_name" : {
                     "class_name" : "UserFrosting\\Sprinkle\\ExampleSprinkle\\IdentityProvider\\PluginType\\AuthenticatorClassName",
                     "pretty_name": "Human readable name here",
-                    "description" "Description to put under the pretty name",
+                    "description": "Description to put under the pretty name",
                     "options" : {
                         "option1" : "Additional Settings Go Here"
                     }
@@ -293,9 +293,9 @@ This will also prevent users who are fully authenticated for accessing these pag
     },
     "secondary_authentication" : {
         "enabled": true,
-        "__comment": "Enables/disables 2FA... would be worth creating some slim middleware to block all 2FA routes when disabled"
+        "__comment": "Enables/disables 2FA... would be worth creating some slim middleware to block all 2FA routes when disabled",
         "setup_on_login": true,
-        "__coment": "Whether to show the 2FA setup form on login"
+        "__coment": "Whether to show the 2FA setup form on login",
         "force": true,
         "__comment": "Whether a user must have 2FA to login (will do the same as the above option, but will not have a skip button"
     }
