@@ -12,7 +12,7 @@ IdP - Identity Provider
 This will get returned by any external/primary idp if authentication is successful.
 
 #### Properties
-* `$id` -  a unique id of the user that is specific to the idp which it came from - this could be an integer or an array of values
+* `$id` -  a unique id of the user that is specific to the idp which it came from - this could be an integer some unique string
 * `$idp_type` - the type of idp this user came from
 * `$idp_slug` - the slug of the idp this user came from
 * `$meta_data` - any other details about the user to be stored. This can then be used if a new user needs to be created, so that another API request isn't required.
@@ -106,7 +106,6 @@ At the moment, the form validation is currently processed in the controller. As 
 + `getLoginBtnTemplatePath()` - path to a template which can be included for the login button. The template path will be included with the `use` command in twig to allow for additional code/js/css dependancies to be added by extending blocks. 
 + `function getApi()` - get an API object for the external authenticator to interact with the external API directly (will return null if none available)
 + `function createUser($rawUser)` - create a user in the database for a given `rawUser` object - this allows for the programmer to add custom code. For example, they may want to assign a particular role if a condition is met. Returns the new user.(Will use the `$meta_data` variable)
-+ `function doUsersMatch($dbUser, $rawUser)` - do the two users given match
 
 #### Config Options
 + `idp_specific` - any specific identity provider options e.g. OAuth App ID & Key
@@ -331,13 +330,14 @@ The slug of each identity provider will be defined in the configuration, so a ba
 | idp_slug  | string    | The slug of the authentication method used  |
 slug will only be unique for each type of idp |
 with |
-| options | string | JSON object of any user-specific options required, and also information that uniquely identifies the user for this specific IdP |
+| external_id | string | a unique id for the user on the external IdP
+| options | string | JSON object of any user-specific options required |
 | default | boolean | Is it the default authenticator (for Secondary Only) |
 
-Technically, the password field that is currently in the users table should be moved to the options page, but this may cause backwards compatability issues, and all of the password management stuff would have to change. Probably worth only moving this for UF v5.
+Technically, the password field that is currently in the users table should be moved to the options page, but this may cause backwards compatability issues, and all of the password management stuff would have to change. Probably worth only moving this for UF v5, if at all.
 
 # Sprinkles
 
 The account sprinkle will contain a primary IdP that handles UF logins from the database like it is now.
 
-A new UF standard sprinkle called "authentication" will be created, which will contain some additional external and secondary IdPs.
+A new UF community sprinkle called "authentication" will be created, which will contain some additional external and secondary IdPs.
