@@ -142,7 +142,7 @@ When 2FA is completed, the controller should all the `redirect.onLogin` service 
 
 Each secondary authentication method will be responsible for providing a page (or pages) to setup the secondary authentication method. This will be done through special controllers and routes specific for each authentication method.
 
-The only standarised part is that there must be a single route which the user can be redirected to in order to start the setup process. For example, for one time passwords, the route a user would go to to setup 2FA for this method would be `/account/authentication/secondary/otp/setup`. Then any other required setup pages would be inside this directory.
+The only standardized part is that there must be a single route which the user can be redirected to in order to start the setup process. For example, for one time passwords, the route a user would go to to setup 2FA for this method would be `/account/authentication/secondary/otp/setup`. Then any other required setup pages would be inside this directory.
 
 
 
@@ -295,7 +295,7 @@ This will also prevent users who are fully authenticated for accessing these pag
         "enabled": true,
         "__comment": "Enables/disables 2FA... would be worth creating some slim middleware to block all 2FA routes when disabled",
         "setup_on_login": true,
-        "__coment": "Whether to show the 2FA setup form on login",
+        "__comment": "Whether to show the 2FA setup form on login",
         "force": true,
         "__comment": "Whether a user must have 2FA to login (will do the same as the above option, but will not have a skip button"
     }
@@ -306,19 +306,7 @@ This will also prevent users who are fully authenticated for accessing these pag
 
 ## Database Tables
 
-### remembered_devices *
-
-Stores the remembered devices for two factor authentication - will need to be linked somewhow to the current remember me function. This is something that will get implemented in the second version.
-
-| Field Name | Data Type | Description |
-|:----------:|:---------:|:-----------:|
-| device_id  | int       |             |
-| account_id | int       |             |
-| device_secret | string | A token to help identify it |
-| last_login | timestamp | the last time this device was used to access this account |
-
-
-### account_identity_providers
+### primary_idps
 
 Stores all of the configuration settings for each identity provider for each user.
 
@@ -327,16 +315,74 @@ The slug of each identity provider will be defined in the configuration, so a ba
 | Field Name | Data Type | Description |
 |:----------:|:---------:|:-----------:|
 | id         | integer   | A primary key |
-| account_id | integer | The account id this auth method is associated 
-| idp_type  | string | the type of the idp (e.g. primary/external) as the 
-| idp_slug  | string    | The slug of the authentication method used  |
-slug will only be unique for each type of idp |
-with |
-| external_id | string | a unique id for the user on the external IdP
-| options | string | JSON object of any user-specific options required |
-| default | boolean | Is it the default authenticator (for Secondary Only) |
+| slug       | string    | The slug of the authentication method used |
 
-Technically, the password field that is currently in the users table should be moved to the options page, but this may cause backwards compatability issues, and all of the password management stuff would have to change. Probably worth only moving this for UF v5, if at all.
+
+### external_idps
+
+Stores the id and slug for each external authentication method. The slug is compared to configuration found in the `config` files. 
+
+| Field Name | Data Type | Description |
+|:----------:|:---------:|:-----------:|
+| id         | integer   | A primary key |
+| slug       | string    | The slug of the authentication method used |
+
+### secondary_auths
+
+Stores the id and slug for each secondary authentication method. The slug is compared to configuration found in the `config` files. 
+
+| Field Name | Data Type | Description |
+|:----------:|:---------:|:-----------:|
+| id         | integer   | A primary key |
+| slug       | string    | The slug of the secondary authentication method used |
+
+### user_primary_idps
+
+Stores the id and slug for each external authentication method. The slug is compared to configuration found in the `config` files. 
+
+| Field Name      | Data Type | Description |
+|:---------------:|:---------:|:-----------:|
+| primary_idps_id | integer   | A primary key. References `primary_idps.id` |
+| user_id         | integer   | References `users.id` |
+| external_id     | string    | a unique id for the user on the external IdP |
+| options         | string    | JSON object of any user-specific options required |
+| default         | boolean   | Is it the default authenticator (for Secondary Only) |
+
+### user_external_idps
+
+Stores the id and slug for each external authentication method. The slug is compared to configuration found in the `config` files. 
+
+| Field Name       | Data Type | Description |
+|:----------------:|:---------:|:-----------:|
+| external_idps_id | integer   | References `external_idps.id` |
+| user_id          | integer   | References `users.id` |
+| external_id      | string    | a unique id for the user on the external IdP |
+| options          | string    | JSON object of any user-specific options required |
+| default          | boolean   | Is it the default authenticator (for Secondary Only) |
+
+### user_secondary_auths
+
+Stores the id and slug for each external authentication method. The slug is compared to configuration found in the `config` files. 
+
+| Field Name        | Data Type | Description |
+|:-----------------:|:---------:|:-----------:|
+|secondary_auths_id | integer   | A primary key. References `secondary_auths.id` |
+| user_id           | integer   | References `users.id`|
+| default           | boolean   | Is it the default authenticator (for Secondary Only) |
+| options           | string    | JSON object of any user-specific options required |
+
+Technically, the password field that is currently in the users table should be moved to the options page, but this may cause backwards compatibility issues, and all of the password management stuff would have to change. Probably worth only moving this for UF v5, if at all.
+
+### remembered_devices *
+
+Stores the remembered devices for two factor authentication - will need to be linked some how to the current remember me function. This is something that will get implemented in the second version.
+
+| Field Name | Data Type | Description |
+|:----------:|:---------:|:-----------:|
+| device_id  | int       |             |
+| account_id | int       |             |
+| device_secret | string | A token to help identify it |
+| last_login | timestamp | the last time this device was used to access this account |
 
 # Sprinkles
 
