@@ -382,6 +382,12 @@ Stores the remembered devices for two factor authentication - will need to be li
 | device_secret | string | A token to help identify it |
 | last_login | timestamp | the last time this device was used to access this account |
 
+## Bakery
+
+### `authenticator:write`
+
+Will take `identity_provider` configuration values and write them into the corresponding identity provider table. (`primary_idps`, `external_idps`, etc...) 
+
 # Sprinkles
 
 The account sprinkle will contain a primary IdP that handles UF logins from the database like it is now.
