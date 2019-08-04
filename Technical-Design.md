@@ -308,9 +308,7 @@ This will also prevent users who are fully authenticated for accessing these pag
 
 ### primary_idps
 
-Stores all of the configuration settings for each identity provider for each user.
-
-The slug of each identity provider will be defined in the configuration, so a bakery tool might be required to rename all of the entries in this table if the slug for an authentication method is changed.
+Stores all of the configuration settings for each Primary Identity Provider. The `slug` is used to get corresponding configuration values from `config` files. 
 
 | Field Name | Data Type | Description |
 |:----------:|:---------:|:-----------:|
@@ -338,7 +336,7 @@ Stores the id and slug for each secondary authentication method. The slug is com
 
 ### user_primary_idps
 
-Stores the id and slug for each external authentication method. The slug is compared to configuration found in the `config` files. 
+Joining table for `users` and `primary_idps` tables. Stores user-specific information for the Primary Identity Provider (`primary_idps`).
 
 | Field Name      | Data Type | Description |
 |:---------------:|:---------:|:-----------:|
@@ -350,7 +348,7 @@ Stores the id and slug for each external authentication method. The slug is comp
 
 ### user_external_idps
 
-Stores the id and slug for each external authentication method. The slug is compared to configuration found in the `config` files. 
+Joining table for `users` and `external_idps` tables. Stores user-specific information for the External Identity Provider (`external_idps`).
 
 | Field Name       | Data Type | Description |
 |:----------------:|:---------:|:-----------:|
@@ -362,7 +360,7 @@ Stores the id and slug for each external authentication method. The slug is comp
 
 ### user_secondary_auths
 
-Stores the id and slug for each external authentication method. The slug is compared to configuration found in the `config` files. 
+Joining table for `users` and `secondary_auths` tables. Stores user-specific information for this Secondary Authentication method (`secondary_auths`).
 
 | Field Name        | Data Type | Description |
 |:-----------------:|:---------:|:-----------:|
