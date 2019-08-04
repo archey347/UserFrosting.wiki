@@ -312,7 +312,7 @@ Stores all of the configuration settings for each Primary Identity Provider. The
 
 | Field Name | Data Type | Description |
 |:----------:|:---------:|:-----------:|
-| id         | integer   | A primary key |
+| id         | integer   | PK |
 | slug       | string    | The slug of the authentication method used |
 
 
@@ -322,7 +322,7 @@ Stores the id and slug for each external authentication method. The slug is comp
 
 | Field Name | Data Type | Description |
 |:----------:|:---------:|:-----------:|
-| id         | integer   | A primary key |
+| id         | integer   | PK |
 | slug       | string    | The slug of the authentication method used |
 
 ### secondary_auths
@@ -331,7 +331,7 @@ Stores the id and slug for each secondary authentication method. The slug is com
 
 | Field Name | Data Type | Description |
 |:----------:|:---------:|:-----------:|
-| id         | integer   | A primary key |
+| id         | integer   | PK |
 | slug       | string    | The slug of the secondary authentication method used |
 
 ### user_primary_idps
@@ -340,7 +340,7 @@ Joining table for `users` and `primary_idps` tables. Stores user-specific inform
 
 | Field Name      | Data Type | Description |
 |:---------------:|:---------:|:-----------:|
-| primary_idps_id | integer   | A primary key. References `primary_idps.id` |
+| primary_idps_id | integer   | References `primary_idps.id` |
 | user_id         | integer   | References `users.id` |
 | external_id     | string    | a unique id for the user on the external IdP |
 | options         | string    | JSON object of any user-specific options required |
@@ -364,7 +364,7 @@ Joining table for `users` and `secondary_auths` tables. Stores user-specific inf
 
 | Field Name        | Data Type | Description |
 |:-----------------:|:---------:|:-----------:|
-|secondary_auths_id | integer   | A primary key. References `secondary_auths.id` |
+|secondary_auths_id | integer   | References `secondary_auths.id` |
 | user_id           | integer   | References `users.id`|
 | default           | boolean   | Is it the default authenticator (for Secondary Only) |
 | options           | string    | JSON object of any user-specific options required |
