@@ -1,9 +1,5 @@
 # Overview
-### [Quick start](Quick-start)	 
-
- [Project Overview](Project-Overview)	
-
- [Features](Features)	
+ [Goals](Project-Overview)	
 
 # Test Design	
  [Interfaces](Interfaces)	
