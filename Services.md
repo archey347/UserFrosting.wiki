@@ -6,14 +6,6 @@ It will get any idp from a slug.
 * `getExternal($slug)`
 * `getSecondary($slug)`
 
-### `redirect.loginSecondary`
-
-Redirect the user to their default secondary authentication method (/ most used?)
-
-### `redirect.secondaryAuthSetup`
-
-Redirect the user to setup secondary authentication 
-
 ### `redirect.onLoginComplete`
 
 Redirect the user to either the dashboard or to the redirect originally given by the `redirect` GET parameter. (This would have to be stored in the session)
