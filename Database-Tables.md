@@ -17,15 +17,6 @@ Stores the id and slug for each external authentication method. The slug is comp
 | id         | integer   | PK |
 | slug       | string    | The slug of the authentication method used |
 
-### secondary_auths
-
-Stores the id and slug for each secondary authentication method. The slug is compared to configuration found in the `config` files. 
-
-| Field Name | Data Type | Description |
-|:----------:|:---------:|:-----------:|
-| id         | integer   | PK |
-| slug       | string    | The slug of the secondary authentication method used |
-
 ### user_primary_idps
 
 Joining table for `users` and `primary_idps` tables. Stores user-specific information for the Primary Identity Provider (`primary_idps`).
