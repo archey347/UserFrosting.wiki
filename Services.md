@@ -2,8 +2,7 @@
 
 It will get any idp from a slug.
 
-* `getPrimary($slug)`
-* `getExternal($slug)`
+* `get($slug)`
 * `getSecondary($slug)`
 
 ### `redirect.onLoginComplete`
