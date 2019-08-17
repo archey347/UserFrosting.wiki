@@ -1,0 +1,3 @@
+## Definitions
+
+IdP - Identity Provider
