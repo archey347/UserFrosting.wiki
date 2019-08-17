@@ -4,7 +4,7 @@
  [Authentication Architecture](Authentication-Architecture)
 
 # Technical Design
-## Identity Providers
+### Identity Providers
 [Definitions](Definitions)
 
 [Configuration](Configuration)
@@ -25,7 +25,7 @@
 
 [Bakery](Bakery)
 
-## Multi-factor Authentication
+### Multi-factor Authentication
 [User Perspective](User-Perspective)
 
 [Session Handling](Session-Handling)
