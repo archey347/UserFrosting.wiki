@@ -3,10 +3,6 @@
 
 [Authentication Architecture](Authentication-Architecture)
 
-# Test Design	
-
-
-
 # Technical Design
 ## Identity Providers
 [Definitions](Definitions)
