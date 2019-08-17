@@ -10,7 +10,6 @@
 [Identity Provider Types](Types-of-Identity-Provider)
 
 [Configuration](Configuration)
-
 [Database Tables](Database-Tables)
 
 [Services](Services)
