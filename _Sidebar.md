@@ -1,25 +1,15 @@
 # Overview
  [Goals](Project-Overview)	
 
+ [General Concepts][
+
 # Test Design	
  [Interfaces](Interfaces)	
 
- [XML specification](XML-specification)	
 
- [Test_create tool](Test_create-tool)	
+# Technical Design
+ [Configuration](Configuration)	
 
-# Running a test	
- [Local test](Local-test)	
 
- [Remote test](Remote-test)	
-
- [Pooling tests](Pooling-tests)	
-
- [Sample rate](Sample-rate)	
-
-# Other	
- [Analysis and diagnostics](Analysis-and-diagnostics)	
-
- [Troubleshooting](Troubleshooting)
 
   
