@@ -1,3 +1,10 @@
+
+### Session variables
+* `account.current_user_id` - the user id of a part of fully authenticated user
+* `account.fully_authenticated` - has the user been **fully** authenticated 
+
+The session keys will be configurable in the config like before
+
 ### Authorization checks
 
 To prevent authorizer checks from passing when the user is only partially logged in, the `currentUser` service must only return a user when they are fully authenticated.
