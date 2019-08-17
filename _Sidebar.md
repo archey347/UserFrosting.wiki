@@ -1,14 +1,32 @@
 # Overview
- [Goals](Project-Overview)	
+[Goals](Project-Overview)	
 
- [Authentication Architecture][Authentication-Architecture]
+[Authentication Architecture](Authentication-Architecture)
 
 # Test Design	
- [Interfaces](Interfaces)	
+
 
 
 # Technical Design
- [Configuration](Configuration)	
+## Identity Providers
+[Definitions](Definitions)
+[Configuration](Configuration)
+[Database Tables](Database-Tables)
+[Services](Services)
+[Slim Middleware](Slim-Middleware)
+[Identity Provider Types](Types-of-Identity-Provider)
+[Classes](Classes)
+[Controllers](Controllers)
+[Interfaces](Interfaces)
+[Bakery](Bakery)
+
+## Multi-factor Authentication
+[User Perspective](User-Perspective)
+[Session Handling](Session-Handling)
+[Services](2FA-Services)
+
+
+
 
 
 
