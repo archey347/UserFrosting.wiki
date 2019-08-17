@@ -21,6 +21,7 @@
 * [Services](2FA-Services)
 * [Controller](2FA-Controller)
 * [Interface](2FA-Interface)
+* [Database Tables](2FA-Database)
 
 
 
