@@ -32,6 +32,8 @@
 
 [Services](2FA-Services)
 
+[Controller](2FA-Controller)
+
 
 
 
