@@ -7,15 +7,15 @@
 ### Identity Providers
 [Definitions](Definitions)
 
+[Identity Provider Types](Types-of-Identity-Provider)
+
 [Configuration](Configuration)
- 
+
 [Database Tables](Database-Tables)
 
 [Services](Services)
 
 [Slim Middleware](Slim-Middleware)
-
-[Identity Provider Types](Types-of-Identity-Provider)
 
 [Classes](Classes)
 
