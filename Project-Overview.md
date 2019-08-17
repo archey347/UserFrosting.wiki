@@ -1,5 +1,3 @@
-# Project Overview
-
 The project focus is to refactor UserFrosting authentication architecture. 
 
 ## Goals
