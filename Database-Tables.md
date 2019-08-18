@@ -7,13 +7,13 @@ Stores all of the configuration settings for each Primary Identity Provider. The
 | id         | integer   | PK |
 | slug       | string    | The slug of the authentication method used |
 
-### user_identity_providers
+### users_identity_providers
 
 Joining table for `users` and `identity_providers` tables. Stores user-specific information for each IdP.
 
 | Field Name      | Data Type | Description |
 |:---------------:|:---------:|:-----------:|
-| primary_idps_id | integer   | References `primary_idps.id` |
+| identity_providers_id | integer   | References `identity_providers.id` |
 | user_id         | integer   | References `users.id` |
 | external_id     | string    | a unique id for the user on the external IdP |
 | options         | string    | JSON object of any user-specific options required (e.g. an encrypted password) |
