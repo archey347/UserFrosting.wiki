@@ -53,3 +53,7 @@ Does the two users given match? This will load the IdP object and use it's doUse
 #### `loginSecondary()`
 
 Login a user after 2 factor authentication - this will fully assume a user's identity
+
+### `IdentityProviderManager`
+
+Handles Identity Provider related tasks such as getting IdP configurations. This class will be instantiated by the `identityProviders` service.
