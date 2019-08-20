@@ -1,6 +1,7 @@
 # Overview
 * [Goals](Project-Overview)	
 * [Authentication Architecture](Authentication-Architecture)
+* [Future Features](Future-Features)
 
 # Technical Design
 ### Identity Providers
