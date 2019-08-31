@@ -14,6 +14,8 @@ Ref:
 
 At the moment, the form validation is currently processed in the controller. As each authentication method may have different validation requirements, this will have to be taken care of inside each authenticator.
 
++ `validate()` - Validate form submission data. 
+
 #### Config Options
 + `idp_specific` - any specific authenticator options e.g. RADIUS server details
 + `allow_new_users` - allow users that don't have a main UF account to login.
