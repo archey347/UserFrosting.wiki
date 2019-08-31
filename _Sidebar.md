@@ -12,7 +12,7 @@
 * [Services](Services)
 * [Slim Middleware](Slim-Middleware)
 * [Classes](Classes)
-* [Controllers](Controllers)
+* [Controllers/Routes](Controllers)
 * [Interfaces](Interfaces)
 * [Bakery](Bakery)
 
