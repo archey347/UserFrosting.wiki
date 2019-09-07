@@ -7,6 +7,7 @@ For each provider, the following keys are required:
 |:----------:|:---------:|:-----------|
 | `priority` | integer                   | Sets the order in which identity providers are processed. The highest priority is `1`. Additional identity providers should ascend sequentially.|
 | `type`     | `primary` or `external`   | Determines the interface used for the identity provider.  |
+| `enabled`  | boolean | Sets whether or not this identity provider is enabled |
 
 ```JSON
 {
