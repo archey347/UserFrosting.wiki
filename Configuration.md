@@ -38,6 +38,7 @@ For each provider, the following keys are required:
         "ldap": {
             "priority": 2,
             "type": "primary",
+            "enabled": true,
             "class_name": "UserFrosting\\Sprinkle\\ExampleSprinkle\\Authenticator\\Primary\\LDAPAuthenticator",
             "pretty_name": "GenericCorp Domain Login",
             "description": "Login using a Generic Corperation Domain account",
