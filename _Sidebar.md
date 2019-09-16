@@ -24,6 +24,9 @@
 * [Interface](2FA-Interface)
 * [Database Tables](2FA-Database-Tables)
 
+### Session Handling
+* [Simultaneous Sessions](SA-simul)
+
 
 
 
