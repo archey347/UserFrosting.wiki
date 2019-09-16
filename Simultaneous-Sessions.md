@@ -13,3 +13,5 @@ In the configuration, there will be the option to enable or disable simultaneous
 | expires     | timestamp | The date the session      |
 | browser     | string | from (`get_browser()`)[https://www.php.net/manual/en/function.get-browser.php] |
 | os          | string | from (`get_browser()`)[https://www.php.net/manual/en/function.get-browser.php] |
+
+It also might be worth changing the activities table so that it associates with a session rather than a user
