@@ -25,6 +25,7 @@
 * [Database Tables](2FA-Database-Tables)
 
 ### Session Handling
+* [Expiry](Session-Expiry)
 * [Simultaneous Sessions](SA-simul)
 
 
