@@ -1,4 +1,4 @@
-Each identity provider will be defined as a class, implementing either a primary, secondary or external identity provider interface.
+Each identity provider will be defined as a class, extending either a primary, secondary or external identity provider abstract class.
 
 There will then be an identity provider service which allows for an identity provider to be get() by slug, as defined in the configuration.
 
