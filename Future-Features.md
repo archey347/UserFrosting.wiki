@@ -1,4 +1,4 @@
 # Primary IDPs
-* Have the ability to create more than one login page or have a select box on the login page to use the different primary IDPs.
+* Have the ability to select how the system should handle particular users. The current design plan is to go through all of the primary identity providers until the credentials are successfully authenticated. This isn't very secure as you are sending the user's credentials to multiple locations unecesarrily. Instead, maybe allow a developer to inject some form of primary idp selector that selects the correct primary idp based on factors, maybe a custom select box on the form or through the user's email address
 # Secondary
 * Ability to remember a device, so that the user doesn't have to keep doing 2FA
